@@ -2,13 +2,19 @@ const gallery=document.getElementById('gallery'),filters=document.getElementById
 const viewer=document.getElementById('viewer'),viewerImg=document.getElementById('viewerImg');
 let photos=[],visible=[],index=0,active='all';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setHero(url,title,caption){
+  const hero=document.querySelector('.hero-photo img');
+  hero.onload=()=>{hero.style.opacity=1;document.querySelector('.hero-photo span').textContent=caption};
+  hero.alt=title;hero.src=url;
+}
+function defaultHero(){setHero('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=90','Mountain lake and landscape','FRAME NO. 001 — THE WORLD OUT THERE')}
 async function loadPhotos(){
   try{
     const r=await fetch('/api/photos');if(!r.ok)throw new Error('Could not load gallery');
     photos=await r.json();photos=photos.filter(p=>p.published);
-    const featured=photos.find(p=>p.featured)||photos[0];if(featured){const hero=document.querySelector('.hero-photo img');hero.src=featured.url;hero.alt=featured.title;document.querySelector('.hero-photo span').textContent='FEATURED FRAME — '+featured.title.toUpperCase()}
+    const featured=photos.find(p=>p.featured)||photos[0];if(featured)setHero(featured.url,featured.title,'FEATURED FRAME — '+featured.title.toUpperCase());else defaultHero();
     buildFilters();render();
-  }catch(e){gallery.innerHTML='<p class="loading">The photo archive is being prepared. Please check back soon.</p>'}
+  }catch(e){defaultHero();gallery.innerHTML='<p class="loading">The photo archive is being prepared. Please check back soon.</p>'}
 }
 function buildFilters(){
   const cats=[...new Set(photos.map(p=>p.category).filter(Boolean))];
