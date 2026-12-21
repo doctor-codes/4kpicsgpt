@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0a0c0e"><title>Admin — SHREYAS</title><link rel="stylesheet" href="/admin/admin.css"></head><body><main class="wrap">
+<header><a href="/" class="brand">SHREYAS<span> / ADMIN</span></a><a href="/" class="back">VIEW WEBSITE ↗</a></header>
+<section id="loginPanel" class="panel login"><p class="eyebrow">PRIVATE ACCESS</p><h1>Welcome<br><i>back.</i></h1><p class="muted">Sign in to manage your photography archive.</p><form id="loginForm"><label>ADMIN PASSWORD<input id="password" type="password" autocomplete="current-password" required placeholder="Enter your password"></label><button>ENTER DASHBOARD ↗</button><p id="loginError" class="error"></p></form></section>
+<section id="dashboard" hidden>
+<div class="dash-head"><div><p class="eyebrow">YOUR WORKSPACE</p><h1>Photo <i>library.</i></h1></div><button id="logout" class="ghost">LOG OUT</button></div>
+<div class="stats"><div><small>PHOTOGRAPHS</small><b id="count">0</b></div><div><small>PUBLISHED</small><b id="publishedCount">0</b></div></div>
+<section class="panel"><p class="eyebrow">ADD TO THE ARCHIVE</p><h2>Add an image link.</h2><p class="muted">No R2 storage required. Paste a direct HTTPS image URL from an image host you control.</p><form id="uploadForm" class="upload-form">
+<label>IMAGE URL<input id="imageUrl" type="url" required placeholder="https://example.com/photo.jpg"></label>
+<div class="preview" id="preview" hidden><img id="previewImg" alt="Image preview"></div>
+<label>PHOTO TITLE<input id="title" required maxlength="100" placeholder="e.g. Golden hour"></label>
+<label>CATEGORY<input id="category" maxlength="40" placeholder="e.g. Nature, Street, Travel"></label>
+<label>LOCATION <small>(optional)</small><input id="location" maxlength="100" placeholder="e.g. Coorg, Karnataka"></label>
+<label>DESCRIPTION <small>(optional)</small><textarea id="description" maxlength="500" rows="3" placeholder="A short note about this photograph…"></textarea></label>
+<label class="check"><input id="published" type="checkbox" checked> Publish on website immediately</label><label class="check"><input id="featured" type="checkbox"> Feature as homepage hero</label>
+<button id="uploadButton">ADD PHOTOGRAPH ↗</button><p id="uploadStatus" class="status"></p>
+</form></section>
+<section class="library"><div class="library-title"><h2>Your photographs</h2><button id="refresh" class="ghost">↻ REFRESH</button></div><div id="photoList" class="photo-list"><p class="muted">Loading…</p></div></section>
+</section><footer>SHREYAS — PRIVATE PHOTO MANAGEMENT</footer></main><script src="/admin/admin.js"></script></body></html>
